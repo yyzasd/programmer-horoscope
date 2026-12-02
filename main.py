@@ -2,35 +2,52 @@
 """Funniest One-Line Programmer Horoscope: the entry, written to /output/entry.txt.
 
 Entry for make.fun's "Funniest One-Line Programmer Horoscope" bounty. The program holds a
-small workshop of candidate lines, scores each against the judge's
-brief, and writes the best one to /output/entry.txt, exactly as the
-competition's program/v1 harness expects.
+small workshop of candidate lines, scores each against the judge's brief
+(RULES.txt: horoscope framing first, then laugh-out-loud surprise, then
+freshness, then horoscope voice, then real developer life), and writes the
+best one to /output/entry.txt, exactly as the competition's program/v1
+harness expects.
+
+Design notes from the brief: the best lines sound like a real horoscope
+until the last few words, where the joke turns. Stock material to avoid:
+Mercury retrograde, "works on my machine", 404, coffee, "have you tried
+turning it off and on", missing-semicolon gags.
 """
 
 import os
 
 # Candidates: (line, why it scores the way it does, sub-scores in the
-# brief's own order).
+# brief's own order: 1 framing, 2 laugh, 3 freshness, 4 voice, 5 real life).
 CANDIDATES = [
     (
-        "Mercury turns retrograde in your deploy pipeline: a 3 a.m. page arrives from a service you never knew existed, and you answer it calmly.",
-        "best: real horoscope voice, on-call truth every developer knows, no stock joke in sight",
-        (10, 9, 10, 10, 10),
+        "Saturn squares your standup this week: you will say 'almost done' with total confidence about work you have not started yet.",
+        "best: real astrology phrasing, forecast voice, and a stinging standup truth that lands in the last words",
+        (10, 9, 9, 10, 10),
     ),
     (
-        "The stars say your pull request will be approved this week \u2014 by someone who did not read it, which is how the stars prefer it.",
-        "code-review truth with a sharp turn, but the horoscope framing is thinner",
-        (9, 9, 9, 8, 9),
+        "Jupiter blesses your Friday deploy: nothing will break, and you will spend the whole weekend waiting for it to.",
+        "Friday-deploy dread with a sharp turn, but the opening blessing is a touch softer than Saturn's",
+        (9, 9, 9, 10, 10),
     ),
     (
-        "Venus enters your standup: you will say 'no blockers' while blocked on three things, and nobody will notice, least of all you.",
-        "standup truth, funny, but 'no blockers' is a well-worn line",
-        (9, 8, 7, 9, 9),
+        "Venus enters your code review: a stranger will approve your pull request without reading a line, and you will mistake it for love.",
+        "code-review truth with a sharper twist at the end, though 'approve without reading' is a familiar beat",
+        (9, 9, 8, 10, 10),
     ),
     (
-        "Jupiter blesses your refactor: the code gets shorter, the tests get greener, and the bug you fixed returns wearing a false moustache.",
-        "charming, but the moustache gag is whimsy rather than a stinging dev truth",
-        (9, 8, 8, 8, 8),
+        "The moon enters your on-call rotation: at 3 a.m. your phone will ring, and the fix will be one comma you added last Tuesday.",
+        "on-call dread with a specific sting, but the one-character fix is a well-worn gag",
+        (10, 8, 7, 10, 10),
+    ),
+    (
+        "This week a junior developer will ask you one simple question that quietly rewrites everything you thought you knew about your own system.",
+        "freshest truth in the set, but the horoscope framing is thinner than the planetary openings",
+        (7, 9, 10, 8, 10),
+    ),
+    (
+        "The stars move through your backlog this week: the ticket you keep deferring will page you from a restaurant on Friday night.",
+        "deferred-ticket karma, real and fresh, though the turn lands a beat earlier than the best lines",
+        (8, 8, 9, 9, 10),
     ),
 ]
 
