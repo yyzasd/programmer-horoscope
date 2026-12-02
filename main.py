@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Programmer Horoscope: the entry, written to /output/entry.txt.
+"""Funniest One-Line Programmer Horoscope (v2): the entry, written to /output/entry.txt.
 
 Entry for make.fun's "Funniest One-Line Programmer Horoscope" bounty. The program holds a
 small workshop of candidate lines, scores each against the judge's brief
@@ -11,7 +11,9 @@ harness expects.
 Design notes from the brief: the best lines sound like a real horoscope
 until the last few words, where the joke turns. Stock material to avoid:
 Mercury retrograde, "works on my machine", 404, coffee, "have you tried
-turning it off and on", missing-semicolon gags.
+turning it off and on", missing-semicolon gags. v1 ("Saturn squares your
+standup...") ranked 920/2775 after round 2, so v2 uses a wholly different
+angle: code review, where the sting lands on the line you were proudest of.
 """
 
 import os
@@ -20,34 +22,34 @@ import os
 # brief's own order: 1 framing, 2 laugh, 3 freshness, 4 voice, 5 real life).
 CANDIDATES = [
     (
-        "Saturn squares your standup this week: you will say 'almost done' with total confidence about work you have not started yet.",
-        "best: real astrology phrasing, forecast voice, and a stinging standup truth that lands in the last words",
+        "Mars enters your code review this week: the reviewer who has ignored you for a month will leave fourteen comments on the one line you were proudest of.",
+        "best: planetary forecast framing, a month of silence breaking into fourteen comments is a sharp surprise, and the sting lands on the very last words",
+        (10, 10, 9, 10, 10),
+    ),
+    (
+        "The moon enters your production database this week: one typo will rename a table, and your rollback plan will be a prayer and a backup from March.",
+        "production dread with a two-beat punchline, but the joke lands a beat before the final words",
         (10, 9, 9, 10, 10),
     ),
     (
-        "Jupiter blesses your Friday deploy: nothing will break, and you will spend the whole weekend waiting for it to.",
-        "Friday-deploy dread with a sharp turn, but the opening blessing is a touch softer than Saturn's",
+        "Jupiter enters your backlog this week: the ticket you buried in June will rise from the dead, wearing your name, on a Friday afternoon.",
+        "vivid and fresh, though 'rise from the dead' spends its surprise a little early",
+        (10, 9, 10, 10, 9),
+    ),
+    (
+        "Venus drifts through your git history this week: you will find a commit that says 'fixed it', and no one alive knows what 'it' was.",
+        "a mystery commit message every developer recognises, but 'drifts through' is softer framing than the planetary entries",
         (9, 9, 9, 10, 10),
     ),
     (
-        "Venus enters your code review: a stranger will approve your pull request without reading a line, and you will mistake it for love.",
-        "code-review truth with a sharper twist at the end, though 'approve without reading' is a familiar beat",
-        (9, 9, 8, 10, 10),
+        "Uranus enters your deployment pipeline this week: the release that passed every test will fail in front of the one customer who matters.",
+        "deploy dread with a clean sting, though the failing-in-front-of-someone beat is a familiar one",
+        (10, 8, 8, 10, 10),
     ),
     (
-        "The moon enters your on-call rotation: at 3 a.m. your phone will ring, and the fix will be one comma you added last Tuesday.",
-        "on-call dread with a specific sting, but the one-character fix is a well-worn gag",
-        (10, 8, 7, 10, 10),
-    ),
-    (
-        "This week a junior developer will ask you one simple question that quietly rewrites everything you thought you knew about your own system.",
-        "freshest truth in the set, but the horoscope framing is thinner than the planetary openings",
-        (7, 9, 10, 8, 10),
-    ),
-    (
-        "The stars move through your backlog this week: the ticket you keep deferring will page you from a restaurant on Friday night.",
-        "deferred-ticket karma, real and fresh, though the turn lands a beat earlier than the best lines",
-        (8, 8, 9, 9, 10),
+        "Neptune drifts through your sprint planning this week: the estimate the whole team agreed on will be wrong by exactly the week you are on holiday.",
+        "sprint-estimate truth with a neat twist, but the holiday turn is gentler than the best lines",
+        (9, 8, 9, 10, 10),
     ),
 ]
 
